@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+
+<style>
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#e0f7fa,#f1f8ff);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:35px;
+    width:360px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+h2{
+    color:#2c3e50;
+    margin-bottom:20px;
+}
+
+.form-group{
+    display:flex;
+    gap:10px;   /* creates space between input and button */
+}
+
+input{
+    flex:1;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    outline:none;
+}
+
+input:focus{
+    border-color:#6ec6ff;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    background:#6ec6ff;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#4dabf7;
+}
+
+.weather{
+    margin-top:25px;
+    background:#f7fbff;
+    padding:15px;
+    border-radius:10px;
+}
+
+.weather h3{
+    margin-bottom:10px;
+    color:#34495e;
+}
+
+.weather p{
+    margin:5px 0;
+    color:#555;
+}
+
+.error{
+    margin-top:15px;
+    color:red;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Weather App</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="form-group">
+<input type="text" name="city" placeholder="Enter city name">
+<button type="submit">Get Weather</button>
+</div>
+
+</form>
+
+{% if data %}
+
+<div class="weather">
+
+<h3>Weather in {{data.city}}</h3>
+
+<p><b>Temperature:</b> {{data.temperature}} °C</p>
+<p><b>Humidity:</b> {{data.humidity}}</p>
+<p><b>Wind Speed:</b> {{data.wind}}</p>
+<p><b>Description:</b> {{data.description}}</p>
+
+</div>
+
+{% endif %}
+
+{% if error %}
+<p class="error">{{error}}</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>
